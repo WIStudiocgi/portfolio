@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ítalo Walter | Archviz</title>
+<meta name="description" content="Ítalo Walter — visualização arquitetônica: imagens 3D, filmes e tours que mostram a luz e a atmosfera do projeto antes da obra.">
+<meta name="theme-color" content="#0b1a0a">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body id="topo">
+<canvas id="gl"></canvas>
+
+<header>
+  <a href="#topo" class="brand" aria-label="Início"><img src="assets/logo.png" alt="Ítalo Walter Archviz"></a>
+  <nav>
+    <a href="#acervo">Acervo</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<div id="hero">
+  <h1><b data-s="nome">Ítalo Walter</b><span data-s="sub">Archviz</span></h1>
+</div>
+<div id="cue"></div>
+<div id="hud"><small id="hn"></small><h3 id="ht"></h3><span id="hc"></span></div>
+
+<div id="sp"></div>
+
+<main>
+<section id="acervo">
+  <h2 class="rv">Acervo</h2>
+  <div class="filters rv" id="filtros"></div>
+  <div class="grid" id="grade"></div>
+  <p id="vazio" class="vazio" hidden>Nenhum projeto ainda. Crie uma pasta em <code>projetos/</code> e rode <code>ATUALIZAR-SITE.bat</code>.</p>
+</section>
+
+<section id="sobre">
+  <div class="about">
+    <div>
+      <h2 class="rv" data-s="sobreTitulo">Imagem que vende antes da obra existir.</h2>
+    </div>
+    <div class="rv">
+      <p id="sobreTexto"></p>
+      <ul class="servicos" id="servicos"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <p class="eyebrow rv" data-s="ctaChamada">Novos projetos &amp; parcerias</p>
+  <a class="cta rv" id="ctaLink" href="#" target="_blank" rel="noopener"><span data-s="cta">Vamos dar vida ao seu projeto</span> →</a>
+  <div class="contatos rv">
+    <div><small>WhatsApp</small><a id="lWa" href="#" target="_blank" rel="noopener"></a></div>
+    <div><small>E-mail</small><a id="lMail" href="#"></a></div>
+    <div><small>Instagram</small><a id="lIg" href="#" target="_blank" rel="noopener"></a></div>
+  </div>
+</section>
+</main>
+
+<footer><span id="rodape"></span><span>Arquitetura vira lugar</span></footer>
+
+<div id="lb" aria-hidden="true">
+  <button id="lbx" type="button">Fechar</button>
+  <button id="lbpl" type="button">Pausar</button>
+  <button id="lbp" class="nav" type="button" aria-label="Anterior">←</button>
+  <button id="lbn" class="nav" type="button" aria-label="Próxima">→</button>
+  <div id="lbm"></div>
+  <div id="lbt"><h3 id="lbh"></h3><span id="lbs"></span><p id="lbd"></p><em id="lbc"></em></div>
+</div>
+
+<div id="cd"></div><div id="cr"><span id="cl">Ver</span></div>
+
+<script src="data/config.js"></script>
+<script src="data/projetos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/cena.js?v=17"></script>
+<script src="js/app.js?v=20"></script>
+</body>
+</html>
