@@ -54,8 +54,8 @@ h2{font:300 clamp(34px,5vw,72px)/1.05 var(--font);margin-bottom:6vh}
 .filters button{background:none;border:0;color:var(--mut);font:inherit;letter-spacing:inherit;padding:4px 0;border-bottom:1px solid transparent;transition:.3s;cursor:pointer}
 .filters button.on,.filters button:hover{color:var(--fg);border-color:var(--gold)}
 
-.grid{column-width:290px;column-gap:22px}
-.grid .t{break-inside:avoid;margin-bottom:26px}
+.grid .row{display:flex;gap:22px;margin-bottom:26px;align-items:flex-start}
+.grid .row .t{width:auto;min-width:0}
 .t{position:relative;transition:opacity .5s,transform .5s;display:block;width:100%;border:0;padding:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .t.off{opacity:.08;pointer-events:none;transform:scale(.97)}
 .pic{overflow:hidden;aspect-ratio:4/3}
@@ -65,9 +65,10 @@ h2{font:300 clamp(34px,5vw,72px)/1.05 var(--font);margin-bottom:6vh}
 .media img.nx.on{opacity:1}
 .t .media{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .t:hover .media{transform:scale(1.05)}
-.tc{padding:14px 2px 0}
-.tc h4{font:400 22px/1.15 var(--font)}
-.tc span{display:block;margin-top:4px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.pic{position:relative}
+.tc{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(5,14,5,.72));pointer-events:none}
+.tc h4{font:400 clamp(13px,1.15vw,16px)/1.2 var(--font);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.tc span{display:block;margin-top:3px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(230,231,232,.72)}
 .vazio{color:var(--mut)}
 
 .about{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
@@ -120,6 +121,12 @@ footer{position:relative;z-index:2;background:rgba(8,20,8,.97);padding:4vh 4vw 6
 body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-4%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(0,0)}}
 
+/* ---------- abertura do Acervo (depois dos projetos 3D) ---------- */
+/* abertura do Acervo: o título fica parado na tela e cresce com a rolagem (zoom) enquanto a câmera 3D segue voando */
+#acervo-intro{height:110vh;padding:0;background:none;overflow:visible}
+.ai-stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;pointer-events:none}
+.ai-eyebrow{font-size:clamp(11px,1.1vw,14px);letter-spacing:.62em;padding-left:.62em;text-transform:uppercase;color:var(--luz);margin-bottom:5vh;opacity:0;will-change:opacity,transform}
+.ai-title{font:200 clamp(52px,11vw,150px)/.95 var(--font);letter-spacing:-.01em;color:#f1efe6;margin:0;opacity:0;transform:scale(.3);transform-origin:50% 50%;will-change:transform,opacity}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .t.rv.in.off{opacity:.08;transform:scale(.97)}

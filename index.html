@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=29">
 </head>
 <body id="topo">
 <canvas id="gl"></canvas>
@@ -33,8 +33,14 @@
 <div id="sp"></div>
 
 <main>
+<section id="acervo-intro" aria-label="Acervo">
+  <div class="ai-stage">
+    <p class="ai-eyebrow" id="aiEyebrow">Portfólio completo</p>
+    <h2 class="ai-title" id="aiTitle">Acervo</h2>
+  </div>
+</section>
+
 <section id="acervo">
-  <h2 class="rv">Acervo</h2>
   <div class="filters rv" id="filtros"></div>
   <div class="grid" id="grade"></div>
   <p id="vazio" class="vazio" hidden>Nenhum projeto ainda. Crie uma pasta em <code>projetos/</code> e rode <code>ATUALIZAR-SITE.bat</code>.</p>
@@ -63,7 +69,7 @@
 </section>
 </main>
 
-<footer><span id="rodape"></span><span>Arquitetura vira lugar</span></footer>
+<footer><span id="rodape"></span><span>Ítalo Walter</span></footer>
 
 <div id="lb" aria-hidden="true">
   <button id="lbx" type="button">Fechar</button>
@@ -76,10 +82,10 @@
 
 <div id="cd"></div><div id="cr"><span id="cl">Ver</span></div>
 
-<script src="data/config.js"></script>
-<script src="data/projetos.js"></script>
+<script src="data/config.js?v=5"></script>
+<script src="data/projetos.js?v=202612141634"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/cena.js?v=17"></script>
-<script src="js/app.js?v=20"></script>
+<script src="js/cena.js?v=25"></script>
+<script src="js/app.js?v=27"></script>
 </body>
 </html>

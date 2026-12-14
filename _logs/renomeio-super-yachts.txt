@@ -1,0 +1,24 @@
+﻿Nova pasta | Cena 1.png -> Cena 4.png
+Nova pasta | Cena 2.png -> Cena 5.png
+Nova pasta | Cena 3.png -> Cena 6.png
+Nova pasta (2) | Cena 1.png -> Cena 7.png
+Nova pasta (2) | Cena 2.png -> Cena 8.png
+Nova pasta (2) | Cena 3.png -> Cena 9.png
+Nova pasta (3) | Cena 1.png -> Cena 10.png
+Nova pasta (3) | Cena 2.png -> Cena 11.png
+Nova pasta (3) | Cena 3.png -> Cena 12.png
+Nova pasta (3) | Cena 4.png -> Cena 13.png
+Nova pasta (4) | Cena 1.png -> Cena 14.png
+Nova pasta (4) | Cena 2.png -> Cena 15.png
+Nova pasta (4) | Cena 3.png -> Cena 16.png
+Nova pasta (4) | Cena 4.png -> Cena 17.png
+Nova pasta (5) | Cena 2.png -> Cena 18.png
+Nova pasta (5) | Cena 3.png -> Cena 19.png
+Nova pasta (5) | Cena 4.png -> Cena 20.png
+Nova pasta (5) | Cena 5.png -> Cena 21.png
+Nova pasta (5) | Cena 6.png -> Cena 22.png
+Nova pasta (6) | Cena 1.png -> Cena 23.png
+Nova pasta (6) | Cena 2.png -> Cena 24.png
+Nova pasta (6) | Cena 3.png -> Cena 25.png
+Nova pasta (6) | Cena 4.png -> Cena 26.png
+Nova pasta (6) | Cena 5.png -> Cena 27.png

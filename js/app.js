@@ -40,16 +40,41 @@
     // a sequência do card só usa imagens com a mesma orientação da capa, para nada ser cortado
     const mesma = x => !ar || !x.w || !x.h || Math.abs(Math.log((x.w / x.h) / ar)) < 0.18;
     const lista = (p.imgs || []).filter(mesma).map(x => x.t);
-    t._i = 0;
+    t._i = 0; t._ar = ar || 1.5;
     if (lista.length) {
       const im = new Image(); im.loading = 'lazy'; im.alt = p.titulo; im.src = lista[0]; m.appendChild(im);
       if (lista.length > 1 && !reduz) slideCard(t, m, lista);
     } else if (p.videos && p.videos[0]) { const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.src = p.videos[0] + '#t=0.5'; m.appendChild(v); t.onmouseenter = () => v.play().catch(() => { }); t.onmouseleave = () => v.pause(); }
     pic.appendChild(m); t.appendChild(pic);
-    t.appendChild(el('div', 'tc', '<h4>' + esc(p.titulo) + '</h4><span>' + esc(p.sub || p.cat) + '</span>'));   // nome logo abaixo da imagem
+    pic.appendChild(el('div', 'tc','<h4>' + esc(p.titulo) + '</h4><span>' + esc(p.sub || p.cat) + '</span>'));   // nome dentro da imagem, embaixo, em fonte pequena
     t.onclick = () => abrir(i, 0);                 // sempre abre na primeira imagem do projeto
     grade.appendChild(t);
   });
+
+  /* grade justificada: cada linha tem a mesma altura e ocupa a largura toda; cada imagem mantém a própria proporção */
+  const cartoes = [...grade.querySelectorAll('.t')], GAP = 22;
+  let larg0 = 0;
+  function montarGrade() {
+    const W = grade.clientWidth; if (!W || !cartoes.length) return;
+    larg0 = W;
+    const alvo = W < 560 ? 170 : W < 900 ? 240 : W < 1300 ? 300 : 340;
+    grade.innerHTML = '';
+    let linha = [], soma = 0;
+    const fechar = ultima => {
+      if (!linha.length) return;
+      const row = el('div', 'row'), natural = soma * alvo + GAP * (linha.length - 1);
+      const solta = ultima && natural < W * 0.72;            // última linha curta: não estica
+      linha.forEach(c => { c.style.flex = solta ? '0 0 ' + (c._ar * alvo).toFixed(1) + 'px' : c._ar.toFixed(4) + ' 1 0%'; row.appendChild(c); });
+      grade.appendChild(row); linha = []; soma = 0;
+    };
+    cartoes.forEach(c => {
+      linha.push(c); soma += c._ar;
+      if (soma * alvo + GAP * (linha.length - 1) >= W) fechar(false);
+    });
+    fechar(true);
+  }
+  montarGrade();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(grade.clientWidth - larg0) > 2) montarGrade(); }, 150); });
 
   /* as imagens de cada projeto passam sozinhas no card (só roda quando o card está na tela) */
   function slideCard(t, m, lista) {

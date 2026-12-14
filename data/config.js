@@ -27,5 +27,14 @@ window.SITE = {
 
   ctaChamada: 'Novos projetos & parcerias',
   cta: 'Vamos dar vida ao seu projeto',
-  rodape: '© 2026 Ítalo Walter · Archviz'
+  rodape: '© 2026 WI STUDIO',
+
+  // ordem dos projetos no percurso 3D (logo abaixo da logo). Escreva o começo do nome do projeto.
+  // Os projetos que não estiverem na lista vêm depois, na ordem das pastas.
+  ordemPercurso: [
+    'Super Yachts',
+    'Residência GTT',
+    'Cobertura Copacabana',
+    'Residência Vale del Vino'
+  ]
 };

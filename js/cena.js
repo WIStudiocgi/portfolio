@@ -21,7 +21,12 @@
   /* ---------- projetos do percurso ---------- */
   const todos = window.PROJETOS || [];
   const path = [];
-  todos.forEach((p, i) => { if (p.destaque && p.capa && path.length < 8) path.push({ p, i }); });
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const ordem = ((window.SITE && window.SITE.ordemPercurso) || []).map(norm);
+  const pos = p => { const k = ordem.findIndex(o => o && norm(p.titulo).indexOf(o) === 0); return k < 0 ? 999 : k; };
+  todos.map((p, i) => ({ p, i })).filter(x => x.p.destaque && x.p.capa)
+    .sort((a, b) => pos(a.p) - pos(b.p) || a.i - b.i)          // ordem da lista; o resto segue a ordem das pastas
+    .slice(0, 12).forEach(x => path.push(x));
   const N = path.length, GAP = 18, Z0 = 12;
   let REST = 8;                                  // distância em que a câmera "para" diante de cada parede
   let wp = [9, -6];                              // waypoints da câmera (z)
@@ -78,9 +83,9 @@
 
   /* ---------- triângulos de fundo (decoração tecnológica) ---------- */
   {
-    const items = [], depth = 13 + Math.max(0, N - 1) * GAP + 60;
+    const items = [], depth = 13 + Math.max(0, N - 1) * GAP + 110;     // vai além da última parede: a abertura do Acervo continua voando entre triângulos
     const pal = [hex(0x798668), hex(0x798668), hex(0xe6e7e8), hex(GOLD)];
-    for (let i = 0; i < 160; i++) {
+    for (let i = 0; i < 200; i++) {
       const side = Math.random() < 0.5 ? -1 : 1;
       items.push({
         x: side * (5.5 + Math.random() * 14), y: (Math.random() - 0.5) * 16, z: 20 - Math.random() * depth,
@@ -88,7 +93,7 @@
       });
     }
     // poeira de triângulos pequenos
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 620; i++) {
       items.push({ x: (Math.random() - 0.5) * 60, y: (Math.random() - 0.5) * 34, z: 20 - Math.random() * depth, s: 0.04 + Math.random() * 0.09, r: rv(), c: Math.random() < 0.1 ? hex(GOLD) : hex(0xe6e7e8) });
     }
     const U2 = { uT: U.uT, uD: { value: 0 }, uF: { value: 0 }, uM: { value: new THREE.Vector2(99, 99) } };
@@ -264,21 +269,32 @@
   let cur = 0, snapAte = 0;
   // clique no menu (Acervo / Sobre / Contato / logo): a câmera vai direto ao destino, sem atravessar os projetos
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) snapAte = performance.now() + 700; }, true);
+  const intro = $('#acervo-intro'), aiT = $('#aiTitle'), aiE = $('#aiEyebrow');
   function frame(t) {
     requestAnimationFrame(frame);
     if (document.hidden || WI.lbOpen) return;
-    const sy = scrollY, spH = sp.offsetHeight;
+    const sy = scrollY, spH = sp.offsetHeight, introH = intro ? intro.offsetHeight : 0;
     const fimPercurso = sy > spH - innerHeight * 0.55;
     if (fimPercurso) hud.style.opacity = 0;
-    if (sy > spH + innerHeight * 0.25) return;           // seções cobrem a cena: não gasta GPU
+    if (sy > spH + introH + innerHeight * 0.25) { hero.style.opacity = 0; cue.style.opacity = 0; return; }   // seções cobrem a cena: não gasta GPU
+    // abertura do Acervo: a câmera segue voando entre os triângulos e a palavra "Acervo" cresce (zoom) até chegar
+    const a0 = spH - innerHeight * 0.8, a1 = spH + introH - innerHeight;
+    const q = introH ? clamp((sy - a0) / Math.max(1, a1 - a0)) : 0;
+    if (aiT) {
+      aiT.style.opacity = String(sm(0.02, 0.3, q));
+      aiT.style.transform = 'scale(' + (0.25 + 0.75 * sm(0, 1, q)).toFixed(4) + ')';
+      aiE.style.opacity = String(sm(0.45, 0.8, q));
+      aiE.style.transform = 'translateY(' + ((1 - sm(0.45, 0.8, q)) * 14).toFixed(1) + 'px)';
+    }
     const tgt = clamp(sy / Math.max(1, spH - innerHeight));
     if (performance.now() < snapAte) cur = tgt; else cur += (tgt - cur) * 0.07;
     ms.lerp(mouse, 0.06);
 
     const segs = wp.length - 1, s0 = cur * segs;
     const camZ = camZnow = camZat(cur);
-    cam.position.set(ms.x * 0.35, ms.y * 0.2, camZ);
-    cam.lookAt(Math.sin(camZ * 0.05) * 0.25, 0, camZ - 6);
+    const camZv = camZ - q * 28;                         // na abertura do Acervo a câmera continua para a frente
+    cam.position.set(ms.x * 0.35, ms.y * 0.2, camZv);
+    cam.lookAt(Math.sin(camZv * 0.05) * 0.25, 0, camZv - 6);
 
     U.uT.value = t / 1000;
     const dd = sm(0, 0.5, s0);
@@ -294,9 +310,10 @@
     // portas: cada parede se abre em duas metades (uma vai p/ a esquerda, outra p/ a direita)
     walls.forEach(w => {
       const dz = camZ - w.z;                              // >0: parede à frente
-      const open = sm(REST - 0.8, 1.0, dz);
+      const open = sm(REST * 0.5, 0.6, dz);                 // fechada (sem fresta) até a câmera chegar bem perto; abre ao atravessar
       w.open = open;
-      const slide = open * (w.W / 2 + 2.4), ang = open * 0.95;
+      // começa só deslizando (as duas metades continuam no mesmo plano, sem degrau); só inclina quando o vão já está largo
+      const slide = open * (w.W / 2 + 2.4), ang = sm(0.3, 1.0, open) * 0.95;
       w.L.position.x = -w.W / 4 + OV / 2 - slide; w.R.position.x = w.W / 4 - OV / 2 + slide;
       w.R.position.z = 0.003;
       w.L.rotation.y = ang; w.R.rotation.y = -ang;
